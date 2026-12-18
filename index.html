@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARK-81 Coupled Lattice // Cybernetic Falsification Sandbox</title>
+<style>
+  :root {
+    --obs-0: #08090b;
+    --obs-1: #0e1014;
+    --obs-2: #14171d;
+    --brass-hi: #d4ad63;
+    --brass-mid: #a9843f;
+    --brass-lo: #564321;
+    --brass-dim: #2c2415;
+    --cinnabar: #c93b2b;
+    --cinnabar-hi: #ea5644;
+    --bronze: #2f8a7c;
+    --bronze-hi: #4db3a2;
+    --ink-hi: #e8e2d5;
+    --ink-mid: #a79f90;
+    --ink-lo: #6c665b;
+    --mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+  html, body {
+    width: 100%; min-height: 100vh; background: var(--obs-0); color: var(--ink-hi);
+    font-family: var(--mono); font-size: 12px; line-height: 1.35; overflow-x: hidden;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 54px; padding: 0 18px; background: var(--obs-1);
+    border-bottom: 1px solid var(--brass-mid);
+  }
+  .brand-title {
+    font-size: 14px; font-weight: 700; letter-spacing: 0.11em; color: var(--brass-hi);
+  }
+  .brand-sub {
+    font-size: 10px; letter-spacing: 0.07em; color: var(--ink-mid); margin-top: 2px;
+  }
+  .mode-switch {
+    display: flex; align-items: center; border: 1px solid var(--brass-mid); background: var(--obs-0);
+  }
+  .mode-btn {
+    appearance: none; border: none; background: transparent; color: var(--ink-mid);
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    padding: 8px 14px; cursor: pointer; border-right: 1px solid var(--brass-lo);
+  }
+  .mode-btn:last-child { border-right: none; }
+  .mode-btn.active-a {
+    background: #2b1210; color: #ffd7d1; box-shadow: inset 0 -2px 0 var(--cinnabar-hi);
+  }
+  .mode-btn.active-b {
+    background: #102724; color: #d0f7f0; box-shadow: inset 0 -2px 0 var(--bronze-hi);
+  }
+  .workspace {
+    display: grid; grid-template-columns: 528px 1fr; gap: 12px;
+    padding: 12px 16px; max-width: 1600px; margin: 0 auto;
+  }
+  .panel {
+    background: var(--obs-1); border: 1px solid var(--brass-lo); position: relative; padding: 10px 12px;
+  }
+  .panel::before, .panel::after {
+    content: ""; position: absolute; width: 7px; height: 7px; pointer-events: none;
+  }
+  .panel::before { top: -1px; left: -1px; border-top: 2px solid var(--brass-hi); border-left: 2px solid var(--brass-hi); }
+  .panel::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--brass-hi); border-right: 2px solid var(--brass-hi); }
+  .sec-hdr {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid var(--brass-dim); padding-bottom: 5px; margin-bottom: 8px;
+  }
+  .sec-title { font-size: 11px; font-weight: 700; color: var(--brass-hi); letter-spacing: 0.09em; }
+  .sec-meta { font-size: 10px; color: var(--ink-mid); }
+  .left-col, .right-col { display: flex; flex-direction: column; gap: 10px; }
+
+  /* 9x9 Matrix */
+  .matrix-wrap { display: grid; grid-template-columns: 62px 1fr; gap: 4px; align-items: stretch; }
+  .axis-y-labels {
+    display: grid; grid-template-rows: repeat(9, 1fr); font-size: 9px; color: var(--ink-mid);
+    text-align: right; padding-right: 4px;
+  }
+  .axis-y-labels div { display: flex; align-items: center; justify-content: flex-end; }
+  .axis-x-hdr {
+    margin-left: 66px; display: grid; grid-template-columns: repeat(9, 1fr);
+    font-size: 9px; color: var(--ink-mid); text-align: center; margin-bottom: 3px;
+  }
+  .grid-81 {
+    display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 27px);
+    border: 1px solid var(--brass-mid); background: var(--obs-0);
+  }
+  .cell {
+    position: relative; border-right: 1px solid rgba(169,132,63,0.22);
+    border-bottom: 1px solid rgba(169,132,63,0.22); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 9px; line-height: 1.05; user-select: none;
+  }
+  .cell.palace-r { border-right: 1.5px solid var(--brass-mid); }
+  .cell.palace-b { border-bottom: 1.5px solid var(--brass-mid); }
+  .cell .cid { font-weight: 700; color: rgba(240,234,220,0.92); font-size: 8.5px; }
+  .cell .cmg { font-size: 8px; color: rgba(240,234,220,0.75); }
+  .cell.selected {
+    outline: 2px solid var(--brass-hi); outline-offset: -2px; z-index: 3;
+  }
+  .legend-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 7px; font-size: 9.5px; color: var(--ink-mid);
+  }
+  .swatch { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: -1px; border: 1px solid var(--brass-lo); }
+
+  /* Telemetry strip */
+  .telemetry-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tele-box {
+    background: var(--obs-0); border: 1px solid var(--brass-lo); padding: 8px 10px;
+    border-left: 3px solid var(--brass-mid);
+  }
+  .tele-lbl { font-size: 9.5px; color: var(--ink-mid); letter-spacing: 0.06em; }
+  .tele-val { font-size: 18px; font-weight: 700; color: var(--ink-hi); margin: 3px 0 2px; }
+  .tele-sub { font-size: 9.5px; color: var(--brass-hi); }
+
+  /* Damping Knobs */
+  .knobs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .knob-card {
+    background: var(--obs-0); border: 1px solid var(--brass-lo); padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .knob-top { display: flex; align-items: center; gap: 10px; }
+  .dial-svg { width: 54px; height: 54px; flex-shrink: 0; cursor: ns-resize; }
+  .knob-title { font-size: 10px; font-weight: 700; color: var(--brass-hi); letter-spacing: 0.05em; }
+  .knob-desc { font-size: 9px; color: var(--ink-mid); margin-top: 2px; }
+  .vernier-wrap { position: relative; height: 18px; display: flex; align-items: center; }
+  input[type="range"].vernier {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+    background: var(--obs-2); border: 1px solid var(--brass-lo); outline: none; cursor: pointer;
+  }
+  input[type="range"].vernier::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 10px; height: 16px;
+    background: var(--brass-hi); border: 1px solid var(--obs-0); cursor: ew-resize;
+  }
+  .preset-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 7px;
+    border-top: 1px solid var(--brass-dim); align-items: center;
+  }
+  .preset-btn {
+    background: var(--obs-0); border: 1px solid var(--brass-lo); color: var(--ink-mid);
+    font-family: var(--mono); font-size: 9.5px; padding: 3px 8px; cursor: pointer;
+  }
+  .preset-btn:hover, .preset-btn.active { border-color: var(--brass-hi); color: var(--brass-hi); background: #1a160e; }
+
+  /* Charts */
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .chart-box { background: var(--obs-0); border: 1px solid var(--brass-lo); padding: 8px; }
+  .chart-svg { width: 100%; height: 222px; display: block; }
+  .inspected-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #12100c; border: 1px solid var(--brass-lo); padding: 6px 10px; font-size: 10px;
+  }
+  @media (max-width: 1180px) {
+    .workspace { grid-template-columns: 1fr; }
+    .charts-grid, .knobs-grid, .telemetry-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="brand-title">ARK-81 COUPLED LATTICE // CYBERNETIC FALSIFICATION SANDBOX</div>
+    <div class="brand-sub">UNCOLLAPSED CENTER-5 NINE-PALACE NEGATIVE FEEDBACK AUDIT (2027Q1–2036Q4) · AUTHOR: JASON YAO (INDEPENDENT RESEARCHER)</div>
+  </div>
+  <div class="mode-switch">
+    <button id="btnModeA" class="mode-btn" type="button">ARK UNCOUPLED [80/81]</button>
+    <button id="btnModeB" class="mode-btn" type="button">CENTER-5 COUPLED LATTICE [0/81]</button>
+  </div>
+</header>
+
+<main class="workspace">
+  <section class="left-col">
+    <div class="panel">
+      <div class="sec-hdr">
+        <span class="sec-title">I. 9×9 PHASE LATTICE (3⁴ = 81 SCENARIOS)</span>
+        <span class="sec-meta" id="flipSummary">ACTIVE: S41 · DEFAULT</span>
+      </div>
+      <div class="axis-x-hdr" id="axisX"></div>
+      <div class="matrix-wrap">
+        <div class="axis-y-labels" id="axisY"></div>
+        <div class="grid-81" id="grid81"></div>
+      </div>
+      <div class="legend-bar">
+        <span><i class="swatch" style="background:#b93527"></i>CINNABAR: SPACEX ORBITAL LEAD</span>
+        <span><i class="swatch" style="background:#267367"></i>BRONZE: TERRESTRIAL FRONTIER LEAD</span>
+        <span>[□] S41 CENTRAL ANCHOR</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="sec-hdr">
+        <span class="sec-title">II. UNCOLLAPSED CENTER-5 NINE-PALACE COUPLING RING</span>
+        <span class="sec-meta" id="ringStateLabel">FEIPAN ZHONGWU BU JI KUN</span>
+      </div>
+      <svg id="ringSvg" viewBox="0 0 496 266" style="width:100%;height:266px;display:block;background:#08090b;border:1px solid #352915"></svg>
+    </div>
+  </section>
+
+  <section class="right-col">
+    <div class="telemetry-grid">
+      <div class="tele-box" id="teleBox0">
+        <div class="tele-lbl">SPACEX 2036 WIN LATTICE</div>
+        <div class="tele-val" id="valWins">80 / 81</div>
+        <div class="tele-sub" id="subWins">98.8% DOMINANCE</div>
+      </div>
+      <div class="tele-box">
+        <div class="tele-lbl" id="lblGw">S41 2036 SPACEX COMPUTE</div>
+        <div class="tele-val" id="valGw">4,264.0 GW</div>
+        <div class="tele-sub" id="subGw">88.5% GLOBAL SHARE</div>
+      </div>
+      <div class="tele-box">
+        <div class="tele-lbl" id="lblRev">S41 2036 AI SOFTWARE REV</div>
+        <div class="tele-val" id="valRev">$42.08T</div>
+        <div class="tele-sub" id="subRev">OF $68.80T INDUSTRY TAM</div>
+      </div>
+      <div class="tele-box">
+        <div class="tele-lbl">STEFAN-BOLTZMANN &amp; LEASE</div>
+        <div class="tele-val" id="valRad">4,068 km²</div>
+        <div class="tele-sub" id="subRad">2030 LEASE: 35.0% · RSI 1.00x</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="sec-hdr">
+        <span class="sec-title">III. CYBERNETIC PHYSICAL &amp; MACROECONOMIC DAMPING OPERATORS</span>
+        <span class="sec-meta">REAL-TIME 81×40 QUARTER RECOMPUTATION</span>
+      </div>
+      <div class="knobs-grid">
+        <div class="knob-card">
+          <div class="knob-top">
+            <svg class="dial-svg" id="dialAlpha" viewBox="0 0 60 60"></svg>
+            <div>
+              <div class="knob-title">α · HOST GDP CLAMP</div>
+              <div class="knob-desc">Palace-5 soft ceiling (8.8% global GDP value-added cap vs $68.8T drain)</div>
+            </div>
+          </div>
+          <div class="vernier-wrap"><input id="rngAlpha" class="vernier" type="range" min="0" max="1.2" step="0.02" value="0"></div>
+        </div>
+        <div class="knob-card">
+          <div class="knob-top">
+            <svg class="dial-svg" id="dialBeta" viewBox="0 0 60 60"></svg>
+            <div>
+              <div class="knob-title">β · LESSEE RSI ESCAPE</div>
+              <div class="knob-desc">Palace-7 (&gt;1.8x rent triggers sparse MoE routing &amp; lease defection)</div>
+            </div>
+          </div>
+          <div class="vernier-wrap"><input id="rngBeta" class="vernier" type="range" min="0" max="1.2" step="0.02" value="0"></div>
+        </div>
+        <div class="knob-card">
+          <div class="knob-top">
+            <svg class="dial-svg" id="dialGamma" viewBox="0 0 60 60"></svg>
+            <div>
+              <div class="knob-title">γ · VACUUM RADIATOR &amp; SEU</div>
+              <div class="knob-desc">Palace-9 (P=2εσAT⁴ 1.02 kW/m² wing mass penalty + LEO SEU attrition)</div>
+            </div>
+          </div>
+          <div class="vernier-wrap"><input id="rngGamma" class="vernier" type="range" min="0" max="1.2" step="0.02" value="0"></div>
+        </div>
+      </div>
+      <div class="preset-bar">
+        <span style="font-size:9.5px;color:var(--ink-lo)">OPERATOR ABLATION:</span>
+        <button class="preset-btn" data-p="0,0,0" type="button">[0,0,0] ARK BASE (80/81)</button>
+        <button class="preset-btn" data-p="1,0,0" type="button">[1,0,0] α HOST CLAMP ONLY (72/81)</button>
+        <button class="preset-btn" data-p="0,1,0" type="button">[0,1,0] β RSI ESCAPE ONLY (73/81)</button>
+        <button class="preset-btn" data-p="0,0,1" type="button">[0,0,1] γ THERMAL+SEU ONLY (11/81)</button>
+        <button class="preset-btn" data-p="1,1,1" type="button">[1,1,1] FULL CENTER-5 COUPLED (0/81)</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="sec-hdr">
+        <span class="sec-title">IV. 40-QUARTER COUPLED TRAJECTORY OSCILLOSCOPE (2027Q1 – 2036Q4)</span>
+        <span class="sec-meta" id="scenHeader">SCENARIO S41 · W=4.0x | σ=1.00 | χ=20% | TERR_CAGR=28%</span>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-box">
+          <div style="font-size:9.5px;color:var(--brass-hi);margin-bottom:4px">CH-1 // COMPUTE CAPACITY (GW · LOG₁₀ SCALE)</div>
+          <svg id="svgCompute" class="chart-svg" viewBox="0 0 460 222"></svg>
+        </div>
+        <div class="chart-box">
+          <div style="font-size:9.5px;color:var(--brass-hi);margin-bottom:4px">CH-2 // ANNUALIZED AI SOFTWARE REVENUE ($ TRILLION)</div>
+          <svg id="svgRevenue" class="chart-svg" viewBox="0 0 460 222"></svg>
+        </div>
+      </div>
+      <div class="inspected-bar" style="margin-top:8px" id="statusFooter"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  "use strict";
+  const WAGES = [1.0, 4.0, 12.0];
+  const SPILLS = [0.78, 1.00, 1.15];
+  const CHURNS = [0.10, 0.20, 0.35];
+  const CAGRS = [0.18, 0.28, 0.44];
+  const SPLITS = [0.43, 0.31, 0.26];
+  const LEASE_U = {2027:0.12,2028:0.19,2029:0.27,2030:0.35,2031:0.25,2032:0.15,2033:0.08,2034:0.04,2035:0.04,2036:0.04};
+  const LEASE_P = {2027:2.30,2028:3.50,2029:4.10,2030:4.60,2031:4.10,2032:3.50,2033:2.80,2034:2.20,2035:2.00,2036:1.90};
+  const SIGMA_SB = 5.670374419e-8;
+  const NET_FLUX = 2.0 * 0.88 * SIGMA_SB * Math.pow(335.0, 4) - 240.0;
+  const KM2_PER_GW = (1e9 / NET_FLUX) / 1e6;
+
+  let state = { alpha: 0.0, beta: 0.0, gamma: 0.0, selectedIdx: 40 };
+
+  function simulate(wCap, spill, churn, terrCagr, alpha, beta, gamma, keepTrace) {
+    let kSpx = 6.40;
+    const qTg = Math.pow(1.0 + terrCagr, 0.25);
+    const kT0 = 46.0 / Math.pow(qTg, 3);
+    let eRsi = 1.0, cumSpx = 2.8;
+    let cumRiv = [388.0 * SPLITS[0], 388.0 * SPLITS[1], 388.0 * SPLITS[2]];
+    let prevInd = 0.48;
+    let revs = [0.015, 0.465 * SPLITS[0], 0.465 * SPLITS[1], 0.465 * SPLITS[2]];
+    const churnQ = 1.0 - Math.pow(1.0 - churn, 0.25);
+    let overtakeYr = null, lease2030 = 0.35, leaseAcc = 0.0;
+    const trace = keepTrace ? [] : null;
+    const log36 = Math.log(3.6), moatExp = Math.pow(spill, 1.55);
+
+    for (let t = 0; t < 40; t++) {
+      const yr = 2027 + Math.floor(t / 4);
+      const uPlan = LEASE_U[yr], prem = LEASE_P[yr];
+      const exPrem = Math.max(0.0, prem - 1.80);
+      const uEff = uPlan * Math.exp(-beta * 0.72 * exPrem);
+      if (t >= 4 && beta > 0.0 && exPrem > 0.0) {
+        eRsi *= (1.0 + beta * 0.0085 * Math.log(1.0 + exPrem) * (2.00 - spill));
+      }
+      const kGrid = kT0 * Math.pow(qTg, t);
+      const orbFrac = t < 4 ? 0.22 : Math.min(0.97, 0.32 + 0.022 * (t - 3));
+      const etaSeu = 1.0 - (0.16 * gamma * orbFrac);
+      const leasedGw = uEff * kSpx * etaSeu;
+      const selfGw = (1.0 - uEff) * kSpx * etaSeu;
+      if (t === 15) lease2030 = uEff;
+
+      cumSpx += selfGw * 0.25;
+      const effTerr = kGrid * eRsi + leasedGw;
+      for (let i = 0; i < 3; i++) cumRiv[i] += (effTerr * SPLITS[i]) * 0.25;
+
+      let lqSpx = moatExp * Math.log2(1.0 + cumSpx / 16.0) * log36;
+      let lqRiv = [
+        moatExp * Math.log2(1.0 + cumRiv[0] / 16.0) * log36,
+        moatExp * Math.log2(1.0 + cumRiv[1] / 16.0) * log36,
+        moatExp * Math.log2(1.0 + cumRiv[2] / 16.0) * log36
+      ];
+      const maxLq = Math.max(lqSpx, lqRiv[0], lqRiv[1], lqRiv[2]);
+      const diff = Math.max(0.0, 1.18 - spill) * 0.62;
+      lqSpx = (1.0 - diff) * lqSpx + diff * maxLq;
+      for (let i = 0; i < 3; i++) lqRiv[i] = (1.0 - diff) * lqRiv[i] + diff * maxLq;
+
+      const allL = [lqSpx, lqRiv[0], lqRiv[1], lqRiv[2]];
+      const mm = Math.max(allL[0], allL[1], allL[2], allL[3]);
+      const ws = allL.map(v => Math.exp(1.055 * (v - mm)));
+      const wSum = ws[0] + ws[1] + ws[2] + ws[3];
+
+      const wageBase = 16.0 * Math.pow(1.033, t / 4.0);
+      const tMid = 18.9 + 3.78996 * Math.log(wCap);
+      const adopt = 1.0 / (1.0 + Math.exp(-0.25 * (t - tMid)));
+      const indUnc = 0.48 + wageBase * Math.pow(wCap, 0.92) * 0.8903 * adopt;
+      const hostGdp = 122.0 * Math.pow(1.036, t / 4.0);
+      const hostCap = 0.088 * hostGdp;
+      const clamped = (indUnc * hostCap) / Math.sqrt(indUnc * indUnc + hostCap * hostCap);
+      const indRev = (1.0 - alpha) * indUnc + alpha * clamped;
+
+      const sk = Math.min(1.0, indRev / Math.max(1e-9, prevInd));
+      const ret = (1.0 - churnQ) * prevInd * sk;
+      const cont = Math.max(0.0, indRev - ret);
+      for (let i = 0; i < 4; i++) revs[i] = (1.0 - churnQ) * revs[i] * sk + cont * (ws[i] / wSum);
+      prevInd = indRev;
+
+      const topRiv = Math.max(revs[1], revs[2], revs[3]);
+      if (revs[0] > topRiv) { if (overtakeYr === null) overtakeYr = yr; } else { overtakeYr = null; }
+
+      if (keepTrace) {
+        trace.push({ t, q: yr + "Q" + ((t % 4) + 1), kSpx, kGrid, indRev, spxRev: revs[0], topRiv, hostCap });
+      }
+      if (t < 39) {
+        if (t < 3) { kSpx += 2.20; }
+        else {
+          const dtO = t - 3;
+          const lp = uEff * Math.max(0.0, prem - 1.0) * kSpx;
+          leaseAcc = 0.91 * leaseAcc + 0.085 * lp;
+          const grossAdd = 0.4521 * Math.pow(1.238, dtO) + 0.42 * leaseAcc + 1.65 * Math.pow(Math.max(0.0, revs[0]), 0.56);
+          const tDrag = 1.0 + gamma * (0.34 + 0.88 * Math.pow(kSpx / 62.0, 0.71));
+          const dep = 0.025 + gamma * 0.046 * orbFrac;
+          kSpx = Math.max(1.0, kSpx * (1.0 - dep) + (grossAdd / tDrag));
+        }
+      }
+    }
+    const topFinal = Math.max(revs[1], revs[2], revs[3]);
+    const kGlobal = kSpx + (kT0 * Math.pow(qTg, 39)) * 1.30;
+    return {
+      win: revs[0] > topFinal, spxGw: kSpx, shareGw: kSpx / kGlobal,
+      indRev: prevInd, spxRev: revs[0], topRiv: topFinal,
+      ratio: revs[0] / Math.max(1e-6, topFinal), overtakeYr,
+      radKm2: kSpx * 0.97 * KM2_PER_GW, lease2030, eRsi, trace
+    };
+  }
+
+  // Build static grid coordinates
+  const scenarios = [];
+  let idxCounter = 0;
+  for (let wi = 0; wi < 3; wi++) {
+    for (let si = 0; si < 3; si++) {
+      for (let ci = 0; ci < 3; ci++) {
+        for (let ti = 0; ti < 3; ti++) {
+          scenarios.push({
+            idx: idxCounter, id: "S" + String(idxCounter + 1).padStart(2, "0"),
+            row: wi * 3 + si, col: ci * 3 + ti,
+            w: WAGES[wi], s: SPILLS[si], c: CHURNS[ci], tr: CAGRS[ti]
+          });
+          idxCounter++;
+        }
+      }
+    }
+  }
+
+  const axisX = document.getElementById("axisX");
+  for (let c = 0; c < 9; c++) {
+    const d = document.createElement("div");
+    d.textContent = "χ" + Math.round(CHURNS[Math.floor(c/3)]*100) + "/g" + Math.round(CAGRS[c%3]*100);
+    axisX.appendChild(d);
+  }
+  const axisY = document.getElementById("axisY");
+  for (let r = 0; r < 9; r++) {
+    const d = document.createElement("div");
+    d.textContent = "W" + WAGES[Math.floor(r/3)] + "·σ" + SPILLS[r%3].toFixed(2);
+    axisY.appendChild(d);
+  }
+
+  const gridEl = document.getElementById("grid81");
+  const cellMap = new Array(81);
+  const byRowCol = Array.from({length: 9}, () => new Array(9));
+  scenarios.forEach(sc => { byRowCol[sc.row][sc.col] = sc; });
+
+  for (let r = 0; r < 9; r++) {
+    for (let c = 0; c < 9; c++) {
+      const sc = byRowCol[r][c];
+      const el = document.createElement("div");
+      el.className = "cell" + (c === 2 || c === 5 ? " palace-r" : "") + (r === 2 || r === 5 ? " palace-b" : "");
+      el.innerHTML = `<span class="cid">${sc.id}</span><span class="cmg" id="mg_${sc.idx}"></span>`;
+      el.addEventListener("click", () => { state.selectedIdx = sc.idx; renderAll(); });
+      gridEl.appendChild(el);
+      cellMap[sc.idx] = el;
+    }
+  }
+
+  function cellColor(ratio, win) {
+    const lr = Math.log(Math.max(0.05, Math.min(20.0, ratio)));
+    if (win) {
+      const t = Math.min(1.0, Math.max(0.12, lr / 2.2));
+      const r = Math.round(72 + 132 * t), g = Math.round(22 + 34 * t), b = Math.round(20 + 24 * t);
+      return `rgb(${r},${g},${b})`;
+    } else {
+      const t = Math.min(1.0, Math.max(0.14, -lr / 2.0));
+      const r = Math.round(18 + 20 * t), g = Math.round(52 + 88 * t), b = Math.round(48 + 80 * t);
+      return `rgb(${r},${g},${b})`;
+    }
+  }
+
+  function drawDial(svgId, val, accent) {
+    const svg = document.getElementById(svgId);
+    const norm = Math.min(1.0, Math.max(0.0, val / 1.2));
+    const angDeg = -135 + norm * 270;
+    const rad = (angDeg - 90) * Math.PI / 180;
+    const x2 = 30 + 17 * Math.cos(rad), y2 = 30 + 17 * Math.sin(rad);
+    let ticks = "";
+    for (let i = 0; i <= 10; i++) {
+      const a = (-225 + i * 27) * Math.PI / 180;
+      const tx1 = 30 + 23 * Math.cos(a), ty1 = 30 + 23 * Math.sin(a);
+      const tx2 = 30 + 26 * Math.cos(a), ty2 = 30 + 26 * Math.sin(a);
+      ticks += `<line x1="${tx1.toFixed(1)}" y1="${ty1.toFixed(1)}" x2="${tx2.toFixed(1)}" y2="${ty2.toFixed(1)}" stroke="${i/10 <= norm ? accent : '#564321'}" stroke-width="1.4"/>`;
+    }
+    svg.innerHTML = `
+      <circle cx="30" cy="30" r="27" fill="#0b0d10" stroke="#6d5428" stroke-width="1.2"/>
+      ${ticks}
+      <circle cx="30" cy="30" r="19" fill="#13161b" stroke="#a9843f" stroke-width="1"/>
+      <line x1="30" y1="30" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${accent}" stroke-width="2.2"/>
+      <circle cx="30" cy="30" r="3" fill="#d4ad63"/>
+      <text x="30" y="53" text-anchor="middle" fill="#e8e2d5" font-size="9.5" font-weight="700">${val.toFixed(2)}</text>`;
+  }
+
+  function drawCouplingRing(a, b, g) {
+    const svg = document.getElementById("ringSvg");
+    const nodes = [
+      {p:4, x:84,  y:44,  t:"XUN-4",  s:"Spillover σ"},
+      {p:9, x:248, y:34,  t:"LI-9 · TOMB", s:"2εσAT⁴ + SEU"},
+      {p:2, x:412, y:44,  t:"KUN-2",  s:"Terr. Triad GW"},
+      {p:3, x:68,  y:135, t:"ZHEN-3", s:"Starship Mass"},
+      {p:5, x:248, y:135, t:"CENTER-5", s:"HOST GDP VESSEL"},
+      {p:7, x:428, y:135, t:"DUI-7",  s:"MoE/RSI Escape"},
+      {p:8, x:84,  y:226, t:"GEN-8",  s:"Churn Friction"},
+      {p:1, x:248, y:232, t:"KAN-1",  s:"Lease Flywheel"},
+      {p:6, x:412, y:226, t:"QIAN-6", s:"Orbital Fleet"}
+    ];
+    const pos = {}; nodes.forEach(n => { pos[n.p] = n; });
+    const c5Active = a > 0.02, bActive = b > 0.02, gActive = g > 0.02;
+    document.getElementById("ringStateLabel").textContent =
+      (c5Active || bActive || gActive) ? "CLOSED-LOOP NEGATIVE FEEDBACK ACTIVE" : "OPEN-LOOP UNANCHORED (CENTER-5 BYPASSED)";
+
+    const edges = [
+      {f:3, to:6, col:"#8a6d36", w:1.2, d:"0", lbl:"DEPLOY", lx:162, ly:194, off:0},
+      {f:1, to:6, col: bActive ? "#564321" : "#c93b2b", w: bActive ? 1.1 : 2.2, d: bActive ? "3,3" : "0", lbl:"RENT CAPEX", lx:330, ly:242, off:0},
+      {f:5, to:6, col: c5Active ? "#d4ad63" : "#4a402e", w: 1.2 + 1.8*a, d: c5Active ? "0" : "4,4", lbl:`-α GDP CLAMP (${a.toFixed(1)})`, lx:312, ly:175, off:0},
+      {f:1, to:7, col: bActive ? "#4db3a2" : "#4a402e", w: 1.1 + 1.5*b, d: bActive ? "0" : "4,4", lbl:">1.8x RENT", lx:326, ly:206, off:6},
+      {f:7, to:1, col: bActive ? "#4db3a2" : "#4a402e", w: 1.1 + 1.6*b, d: bActive ? "0" : "4,4", lbl:"-β ESCAPE", lx:376, ly:184, off:-6},
+      {f:7, to:2, col: bActive ? "#4db3a2" : "#4a402e", w: 1.1 + 1.7*b, d: bActive ? "0" : "4,4", lbl:"+β RSI BOOST", lx:422, ly:92, off:0},
+      {f:9, to:6, col: gActive ? "#ea5644" : "#4a402e", w: 1.2 + 1.9*g, d: gActive ? "0" : "4,4", lbl:`-γ TOMB DRAG (${g.toFixed(1)})`, lx:346, ly:104, off:0}
+    ];
+    let html = `<defs>
+      <marker id="arrGold" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#d4ad63"/></marker>
+      <marker id="arrTeal" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4db3a2"/></marker>
+      <marker id="arrRed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#ea5644"/></marker>
+    </defs>
+    <circle cx="248" cy="135" r="102" fill="none" stroke="#241d11" stroke-width="1" stroke-dasharray="2,4"/>`;
+
+    const edgeLabels = [];
+    edges.forEach(e => {
+      const p1 = pos[e.f], p2 = pos[e.to];
+      const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy);
+      const nx = (-dy / len) * (e.off || 0), ny = (dx / len) * (e.off || 0);
+      const x1 = p1.x + (dx/len)*38 + nx, y1 = p1.y + (dy/len)*20 + ny;
+      const x2 = p2.x - (dx/len)*40 + nx, y2 = p2.y - (dy/len)*21 + ny;
+      const mk = e.col === "#4db3a2" ? "url(#arrTeal)" : (e.col === "#ea5644" || e.col === "#c93b2b" ? "url(#arrRed)" : "url(#arrGold)");
+      html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${e.col}" stroke-width="${e.w.toFixed(1)}" stroke-dasharray="${e.d}" marker-end="${mk}"/>`;
+      edgeLabels.push(e);
+    });
+
+    nodes.forEach(n => {
+      const isC5 = n.p === 5;
+      const stroke = isC5 ? (c5Active ? "#d4ad63" : "#6c665b") : (n.p === 9 && gActive ? "#ea5644" : (n.p === 7 && bActive ? "#4db3a2" : "#8a6d36"));
+      const dash = (isC5 && !c5Active) ? "4,3" : "0";
+      const fill = isC5 ? (c5Active ? "#231b0d" : "#111317") : "#101318";
+      const w = isC5 ? 108 : 88, h = isC5 ? 42 : 34;
+      html += `<g transform="translate(${n.x - w/2},${n.y - h/2})">
+        <rect width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${isC5 ? 2 : 1.1}" stroke-dasharray="${dash}"/>
+        <text x="${w/2}" y="13" text-anchor="middle" fill="${isC5 ? '#d4ad63' : '#e8e2d5'}" font-size="9" font-weight="700">${n.t}</text>
+        <text x="${w/2}" y="26" text-anchor="middle" fill="#a79f90" font-size="8">${n.s}</text>
+        ${isC5 ? `<text x="${w/2}" y="37" text-anchor="middle" fill="${c5Active ? '#d4ad63' : '#7a4b44'}" font-size="7.5">${c5Active ? 'ANCHORED LOCK' : 'UNCOLLAPSED OFF'}</text>` : ""}
+      </g>`;
+    });
+    edgeLabels.forEach(e => {
+      const tw = e.lbl.length * 4.9 + 8;
+      html += `<rect x="${(e.lx - tw/2).toFixed(1)}" y="${(e.ly - 8).toFixed(1)}" width="${tw.toFixed(1)}" height="11" fill="#08090b" fill-opacity="0.88"/>
+               <text x="${e.lx}" y="${e.ly}" text-anchor="middle" fill="${e.col}" font-size="7.8" font-weight="700">${e.lbl}</text>`;
+    });
+    svg.innerHTML = html;
+  }
+
+  function drawCharts(baseTrace, curTrace) {
+    const W = 460, H = 222, padL = 44, padR = 14, padT = 14, padB = 26;
+    const pw = W - padL - padR, ph = H - padT - padB;
+    const xAt = t => padL + (t / 39) * pw;
+
+    // CH-1: Log10 Compute (5 GW to 6000 GW)
+    const minLg = Math.log10(5), maxLg = Math.log10(6000);
+    const yGw = v => padT + (1 - (Math.log10(Math.max(5, v)) - minLg) / (maxLg - minLg)) * ph;
+    let c1 = `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#0b0d11" stroke="#3b2e18"/>`;
+    [10, 50, 200, 1000, 4264].forEach(gv => {
+      const y = yGw(gv);
+      c1 += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="#221c12" stroke-width="1"/>
+             <text x="${padL-5}" y="${(y+3).toFixed(1)}" text-anchor="end" fill="#8e8678" font-size="8.5">${gv}</text>`;
+    });
+    [0, 12, 24, 39].forEach(t => {
+      const x = xAt(t);
+      c1 += `<text x="${x.toFixed(1)}" y="${H-8}" text-anchor="middle" fill="#8e8678" font-size="8.5">${curTrace[t].q}</text>`;
+    });
+    const pathOf = (arr, fn) => arr.map((d, i) => (i===0?"M":"L") + xAt(i).toFixed(1) + "," + fn(d).toFixed(1)).join(" ");
+    c1 += `<path d="${pathOf(baseTrace, d => yGw(d.kSpx))}" fill="none" stroke="#785d2a" stroke-width="1.3" stroke-dasharray="4,3"/>`;
+    c1 += `<path d="${pathOf(curTrace, d => yGw(d.kGrid))}" fill="none" stroke="#4db3a2" stroke-width="2"/>`;
+    c1 += `<path d="${pathOf(curTrace, d => yGw(d.kSpx))}" fill="none" stroke="#ea5644" stroke-width="2.3"/>`;
+    c1 += `<text x="${padL+8}" y="${padT+14}" fill="#ea5644" font-size="8.5">■ SpaceX GW (Active)</text>
+           <text x="${padL+132}" y="${padT+14}" fill="#4db3a2" font-size="8.5">■ Terr. Triad GW</text>
+           <text x="${padL+242}" y="${padT+14}" fill="#a9843f" font-size="8.5">--- ARK 4,264 GW Ref</text>`;
+    document.getElementById("svgCompute").innerHTML = c1;
+
+    // CH-2: Linear Revenue ($0 to $72T)
+    const maxRev = 72.0;
+    const yRv = v => padT + (1 - Math.min(maxRev, Math.max(0, v)) / maxRev) * ph;
+    let c2 = `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#0b0d11" stroke="#3b2e18"/>`;
+    [0, 15, 30, 42, 68.8].forEach(rv => {
+      const y = yRv(rv);
+      c2 += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="#221c12" stroke-width="1"/>
+             <text x="${padL-5}" y="${(y+3).toFixed(1)}" text-anchor="end" fill="#8e8678" font-size="8.5">$${rv}T</text>`;
+    });
+    [0, 12, 24, 39].forEach(t => {
+      c2 += `<text x="${xAt(t).toFixed(1)}" y="${H-8}" text-anchor="middle" fill="#8e8678" font-size="8.5">${curTrace[t].q}</text>`;
+    });
+    c2 += `<path d="${pathOf(baseTrace, d => yRv(d.spxRev))}" fill="none" stroke="#785d2a" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+    c2 += `<path d="${pathOf(curTrace, d => yRv(d.hostCap))}" fill="none" stroke="#d4ad63" stroke-width="1.3" stroke-dasharray="2,2"/>`;
+    c2 += `<path d="${pathOf(curTrace, d => yRv(d.indRev))}" fill="none" stroke="#a79f90" stroke-width="1.4"/>`;
+    c2 += `<path d="${pathOf(curTrace, d => yRv(d.topRiv))}" fill="none" stroke="#4db3a2" stroke-width="2"/>`;
+    c2 += `<path d="${pathOf(curTrace, d => yRv(d.spxRev))}" fill="none" stroke="#ea5644" stroke-width="2.3"/>`;
+    c2 += `<text x="${padL+8}" y="${padT+14}" fill="#ea5644" font-size="8.5">■ SpaceX Rev</text>
+           <text x="${padL+92}" y="${padT+14}" fill="#4db3a2" font-size="8.5">■ Top Terr. Lab</text>
+           <text x="${padL+190}" y="${padT+14}" fill="#a79f90" font-size="8.5">■ Industry TAM</text>
+           <text x="${padL+286}" y="${padT+14}" fill="#d4ad63" font-size="8.5">··· 8.8% GDP Cap</text>`;
+    document.getElementById("svgRevenue").innerHTML = c2;
+  }
+
+  function renderAll() {
+    const { alpha, beta, gamma, selectedIdx } = state;
+    let wins = 0, flipped = 0;
+    for (let i = 0; i < 81; i++) {
+      const sc = scenarios[i];
+      const baseR = simulate(sc.w, sc.s, sc.c, sc.tr, 0, 0, 0, false);
+      const curR = simulate(sc.w, sc.s, sc.c, sc.tr, alpha, beta, gamma, false);
+      if (curR.win) wins++;
+      if (curR.win !== baseR.win) flipped++;
+      const el = cellMap[i];
+      el.style.background = cellColor(curR.ratio, curR.win);
+      el.classList.toggle("selected", i === selectedIdx);
+      const mg = document.getElementById("mg_" + i);
+      mg.textContent = curR.ratio >= 1.0 ? (curR.ratio.toFixed(1) + "x") : ((1/curR.ratio).toFixed(1) + "T");
+    }
+
+    const sel = scenarios[selectedIdx];
+    const baseSel = simulate(sel.w, sel.s, sel.c, sel.tr, 0, 0, 0, true);
+    const curSel = simulate(sel.w, sel.s, sel.c, sel.tr, alpha, beta, gamma, true);
+
+    const isModeA = (alpha === 0 && beta === 0 && gamma === 0);
+    const isModeB = (Math.abs(alpha - 1) < 0.01 && Math.abs(beta - 1) < 0.01 && Math.abs(gamma - 1) < 0.01);
+    document.getElementById("btnModeA").className = "mode-btn" + (isModeA ? " active-a" : "");
+    document.getElementById("btnModeB").className = "mode-btn" + (isModeB ? " active-b" : "");
+
+    document.getElementById("valWins").textContent = `${wins} / 81`;
+    document.getElementById("valWins").style.color = wins >= 41 ? "#ea5644" : "#4db3a2";
+    document.getElementById("subWins").textContent = `${((wins/81)*100).toFixed(1)}% SPACEX · ${flipped} CELLS FLIPPED`;
+    document.getElementById("lblGw").textContent = `${sel.id} 2036 SPACEX COMPUTE`;
+    document.getElementById("valGw").textContent = `${curSel.spxGw.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})} GW`;
+    document.getElementById("subGw").textContent = `${(curSel.shareGw*100).toFixed(1)}% GLOBAL SHARE (2027Q4: 13.0 GW)`;
+    document.getElementById("lblRev").textContent = `${sel.id} 2036 AI SOFTWARE REV`;
+    document.getElementById("valRev").textContent = `$${curSel.spxRev.toFixed(2)}T`;
+    document.getElementById("subRev").textContent = `OF $${curSel.indRev.toFixed(2)}T TAM · TOP RIVAL $${curSel.topRiv.toFixed(2)}T`;
+    document.getElementById("valRad").textContent = `${Math.round(curSel.radKm2).toLocaleString("en-US")} km²`;
+    document.getElementById("subRad").textContent = `2030 LEASE ${(curSel.lease2030*100).toFixed(1)}% · RSI ${curSel.eRsi.toFixed(2)}x`;
+    document.getElementById("flipSummary").textContent = `ACTIVE: ${sel.id} · ${flipped}/81 FLIPPED FROM ARK BASELINE`;
+    document.getElementById("scenHeader").textContent =
+      `SCENARIO ${sel.id} · WAGE_CAP=${sel.w.toFixed(1)}x | SPILLOVER=${sel.s.toFixed(2)} | CHURN=${Math.round(sel.c*100)}% | TERR_CAGR=${Math.round(sel.tr*100)}%`;
+    document.getElementById("statusFooter").innerHTML =
+      `<span>VERDICT [${sel.id}]: <strong style="color:${curSel.win?'#ea5644':'#4db3a2'}">${curSel.win ? 'SPACEX ORBITAL MONOPOLY' : 'TERRESTRIAL FRONTIER COALITION'}</strong> (OVERTAKE: ${curSel.overtakeYr || 'NEVER'})</span>` +
+      `<span>STEFAN-BOLTZMANN FLUX: ${NET_FLUX.toFixed(1)} W/m² (${KM2_PER_GW.toFixed(3)} km²/GW @ 335K, ε=0.88)</span>`;
+
+    drawDial("dialAlpha", alpha, "#d4ad63");
+    drawDial("dialBeta", beta, "#4db3a2");
+    drawDial("dialGamma", gamma, "#ea5644");
+    drawCouplingRing(alpha, beta, gamma);
+    drawCharts(baseSel.trace, curSel.trace);
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      const [pa, pb, pg] = btn.dataset.p.split(",").map(Number);
+      btn.classList.toggle("active", Math.abs(alpha-pa)<0.01 && Math.abs(beta-pb)<0.01 && Math.abs(gamma-pg)<0.01);
+    });
+  }
+
+  function setKnobs(a, b, g) {
+    state.alpha = a; state.beta = b; state.gamma = g;
+    document.getElementById("rngAlpha").value = a;
+    document.getElementById("rngBeta").value = b;
+    document.getElementById("rngGamma").value = g;
+    renderAll();
+  }
+
+  ["Alpha", "Beta", "Gamma"].forEach(k => {
+    document.getElementById("rng" + k).addEventListener("input", e => {
+      state[k.toLowerCase()] = parseFloat(e.target.value);
+      renderAll();
+    });
+  });
+  document.getElementById("btnModeA").addEventListener("click", () => setKnobs(0, 0, 0));
+  document.getElementById("btnModeB").addEventListener("click", () => setKnobs(1, 1, 1));
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const [pa, pb, pg] = btn.dataset.p.split(",").map(Number);
+      setKnobs(pa, pb, pg);
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const initMode = (params.get("mode") || "a").toLowerCase();
+  if (initMode === "b" || initMode === "coupled") { setKnobs(1, 1, 1); } else { setKnobs(0, 0, 0); }
+})();
+</script>
+</body>
+</html>
