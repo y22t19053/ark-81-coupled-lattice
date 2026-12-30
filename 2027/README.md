@@ -1,5 +1,7 @@
 # 明日之后 · After Tomorrow 2027
 
+[**18 calls for 2027 · English edition**](https://y22t19053.github.io/ark-81-coupled-lattice/2027/en/) · [One-page forecast sheet](en/calls.png) · [Coffee](en/coffee.png) · [Robot half marathon](en/race.png) · [Two spacecraft](en/orbits.png) · [Spot the difference](en/spot.png)
+
 [**中文专刊 · 2027 年终总结，我先写完了。**](https://y22t19053.github.io/ark-81-coupled-lattice/2027/cn/)　·　[保存一图流](cn/2027.png)　·　[18 条来源与判定](cn/calls.json)　·　[复算](cn/check.py)
 
 中文专刊使用独立编号 CN27，和原有 MR27 题库分开核对。[首发记录与本次更新](AUDIT.md)
