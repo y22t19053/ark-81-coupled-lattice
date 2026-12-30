@@ -17,6 +17,10 @@ def build():
     check([q['id'] for q in qs]==ids,'fixed pilot requires 24 ordered questions')
     check([r['event'] for r in ai]==ids and all(r['actor']=='AI-Desk-01' and r['kind']=='ai' for r in ai),'pilot AI-only draft required')
     check(len(masks)==12 and sum(m['count'] for m in masks)==705,'unexpected masks')
+    coarse=json.loads((root/'challenge/coarse.json').read_text(encoding='utf-8'))
+    for m in masks:
+        m['classic']=sum(item['win']==m['wins'] for item in coarse['solutions'])
+    check(sum(m['classic'] for m in masks)==6,'unexpected Classic results')
     start=page.index('const profiles=')
     end=page.index(',QR=',start)
     return page[:start]+'const profiles='+serialize(masks)+';\nconst events='+serialize(qs)+', AI='+serialize(ai)+page[end:]

@@ -1,5 +1,9 @@
 # 明日之后 · After Tomorrow 2027
 
+[**中文专刊 · 2027 年终总结，我先写完了。**](https://y22t19053.github.io/ark-81-coupled-lattice/2027/cn/)　·　[保存一图流](cn/2027.png)　·　[18 条来源与判定](cn/calls.json)　·　[复算](cn/check.py)
+
+中文专刊使用独立编号 CN27，和原有 MR27 题库分开核对。[首发记录与本次更新](AUDIT.md)
+
 **Can you get exactly 41?** Three sliders. 81 scenarios. Six solutions in Classic mode.
 
 [**Play the challenge**](https://y22t19053.github.io/ark-81-coupled-lattice/2027/?lang=en#challenge)　·　[中文挑战](https://y22t19053.github.io/ark-81-coupled-lattice/2027/?lang=zh#challenge)　·　[**Make a forecast / 预测两件真事**](https://y22t19053.github.io/ark-81-coupled-lattice/2027/)　·　[**Public entry / 公开答题**](https://github.com/y22t19053/ark-81-coupled-lattice/issues/1)
@@ -17,7 +21,7 @@ At 0 / 0 / 0 the model gives SpaceX 80 wins. At 1 / 1 / 1 it gives zero. Try to 
 | Classic · step 0.10 | 1,331 | 107,811 | 6 | 4 |
 | Expert · step 0.02 | 132,651 | 10,744,731 | 705 | 12 |
 
-Classic is a subset of Expert. These counts describe the model’s sensitivity. There are no probability weights. **41 wins does not imply a 41/81 chance of success in the real world.** The grid design draws on Qimen, a traditional Chinese system of divination. The results come from a deterministic simulation. See the [original model](../README.md) and [what would challenge it](MODEL-CHECKS.md).
+Classic is a subset of Expert. These counts describe the model’s sensitivity. There are no probability weights. **41 wins does not imply a 41/81 chance of success in the real world.** The results come from a deterministic simulation. See the [original model](../README.md) and [what would challenge it](MODEL-CHECKS.md).
 
 <details>
 <summary>Solutions and reproducible results · 展开看答案</summary>
@@ -34,7 +38,7 @@ Make your own calls for the first quarter of 2027. Will [Gaganyaan G1 reach Eart
 
 **Public entries go in [issue 1](https://github.com/y22t19053/ark-81-coupled-lattice/issues/1) before 31 December 2026 at 10:00 UTC.** The issue contains the public call, two uncalibrated AI reference probabilities and opt-in terms. Post a fresh comment for changes. Only unedited, verifiable comments with explicit scoring permission are eligible. All other questions are for practice. There is no financial stake.
 
-Saving in the page keeps entries in your browser. The public GitHub thread is a separate action. A full export contains all local aliases and reasons. A share card omits reasons. Avoid sensitive data. Responses to posts elsewhere stay outside the scoring pool.
+Saving in the page keeps entries in your browser. The public GitHub thread is a separate action. An export includes the selected alias and its reasons. Anyone with access to this browser can switch aliases. A share card omits reasons. Avoid sensitive data. Responses to posts elsewhere stay outside the scoring pool.
 
 ## 明日之后 · 2027 第一期
 
@@ -53,6 +57,8 @@ python3 -m unittest discover -s tests -v
 python3 example.py
 python3 score.py
 python3 audit_report.py
+python3 cn/check.py
+node tests/test_page.cjs
 node scan.cjs
 node scan.cjs --fine
 ```
@@ -61,6 +67,6 @@ node scan.cjs --fine
 
 The included data directory is a simulation fixture containing one AI draft across 24 questions, with no human scores or outcomes. It is separate from the live GitHub replies. The data timestamps mark preparation, not publication. No model-training rights are requested from participants. The opening post is the record of the two public estimates. The public comparison uses shared resolved questions only. Keep the full list of voids and unresolved events.
 
-Use a separate reviewed data directory for official entries. Supply the same three filenames as in data, with the public questions and verified rows only. Use `python3 score.py --receipts --data PATH` to enforce receipt fields. Inspect evidence and timestamps manually. That command must reject the bundled practice data. The client embeds the issue-time practice set and can be refreshed with `python3 refresh.py`. The calculator does not fetch GitHub comments or resolve events by itself.
+Use a separate reviewed data directory for official entries. Supply the two opening question objects, the two reviewed logs and a private `receipts.json` archive. See [audit instructions](AUDIT.md) for `python3 score.py --receipts --data PATH`. Inspect evidence and timestamps manually. That command must reject the bundled practice data. The client embeds the issue-time practice set and can be refreshed with `python3 refresh.py`. The calculator does not fetch GitHub comments or resolve events by itself.
 
 [Original ARK-81 engine by Jason Yao](https://github.com/y22t19053/ark-81-coupled-lattice/blob/e2dfddffc69655a4965a2352ebff86fa27c866d3/index.html) · [MIT notice for the reused engine](ARK-LICENSE.txt)

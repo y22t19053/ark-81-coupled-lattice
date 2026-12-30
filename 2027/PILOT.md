@@ -1,6 +1,6 @@
 # After Tomorrow · 2027 / 明日之后
 
-**simulation-only** · 2026-12-29T13:00:00+00:00
+**simulation-only** · 2026-12-29T13:00:00Z
 
 Original headlines / 原 18 条 · yes 0 · no 0 · pending 18 · void 0
 
@@ -8,7 +8,7 @@ Questions 24 · scored 0 · void 0 · unresolved 24
 
 Brier ↓ · Always-50% baseline 0.25 on settled binary events. A dash means no data. Results marked as open to appeal may change.
 
-| Entry | Kind | Frozen | Scored | Brier | Updates after lock |
+| Entry | Kind | Opening entries (unlocked) | Scored | Brier | Updates after lock |
 |---|---|---:|---:|---:|---:|
 | AI-Desk-01 | ai | 24 | 0 | — | 0 |
 | Median of humans | crowd | 0 | 0 | — | — |
@@ -17,6 +17,7 @@ Brier ↓ · Always-50% baseline 0.25 on settled binary events. A dash means no 
 
 —
 
+No shared resolved items. / 暂无共同结算题，无法比较。
 - AI-Desk-01 · n=0 · Brier —
 
 ## Calibration / 校准观察
@@ -54,4 +55,4 @@ Brier ↓ · Always-50% baseline 0.25 on settled binary events. A dash means no 
 | MR27-23 | pending | — | 0 | — | False | — |
 | MR27-24 | pending | — | 0 | — | False | — |
 
-Check data/decisions.jsonl in this snapshot for evidence. Verify identity, receipts and conflicts before publication.
+Check decisions.jsonl in this snapshot for evidence. Verify identity, receipts and conflicts before publication.

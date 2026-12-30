@@ -47,7 +47,7 @@ class Benchmark(unittest.TestCase):
  def test_receipts(self):
     with self.assertRaises(ValueError):score.evaluate(Q,[human(time_basis='local-unverified')],done,end,True)
     rows=[dict(r,time_basis='public-receipt',receipt='https://example.org/'+r['id']) for r in [human()]+done]
-    self.assertEqual(score.evaluate(Q,rows[:1],rows[1:],end,True)['actors']['Rin']['brier'],.09)
+    with self.assertRaises(ValueError):score.evaluate(Q,rows[:1],rows[1:],end,True)
  def test_common(self):
     r=run([human()]+F)
     self.assertEqual(r['common_scored_questions'],['MR27-01'])

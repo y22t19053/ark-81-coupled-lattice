@@ -1,0 +1,351 @@
+{
+  "edition": "CN27",
+  "issued": "2026-12-30",
+  "year": 2027,
+  "rows": [
+    {
+      "id": "CN27-01",
+      "section": "咖啡茶饮",
+      "title": "瑞幸在中国的店比星巴克全球还多",
+      "baseline": "三季度末只差 2,977 家",
+      "calc": "瑞幸在中国有 38,630 家店，星巴克全球有 41,607 家，相差 2,977 家。2026 年三季度，瑞幸中国净增 2,543 家，同期星巴克全球净增 303 家。此后五个季度，前者平均每季比后者多增 596 家，就能反超。",
+      "rule": "比较最接近 2027 年 12 月 31 日的两家季末数据，两个报告期末相差须在 14 天内。瑞幸取中国市场（含香港）的自营和联营门店，星巴克取全球直营和授权门店。严格多于才算。",
+      "sources": [
+        {
+          "name": "瑞幸中国分项",
+          "url": "https://investor.luckincoffee.com/static-files/9b472321-1139-4277-afb2-28eabf5104d8#page=6"
+        },
+        {
+          "name": "瑞幸季报",
+          "url": "https://investor.luckincoffee.com/news-releases/news-release-details/luckin-coffee-announces-third-quarter-2026-financial-results"
+        },
+        {
+          "name": "星巴克季报",
+          "url": "https://investor.starbucks.com/news/financial-releases/news-details/2026/Starbucks-Reports-Q4-and-Full-Fiscal-Year-2026-Results/"
+        }
+      ]
+    },
+    {
+      "id": "CN27-02",
+      "section": "咖啡茶饮",
+      "title": "蜜雪集团全球门店突破 7.5 万家",
+      "baseline": "6 月底约 6.4 万家",
+      "calc": "蜜雪集团 2025 年末有 59,823 家店，2026 年 6 月底约 64,000 家。若之后三个半年都保持约 4,177 家的净增量，2027 年底约有 7.65 万家。",
+      "rule": "看蜜雪集团年报中的全球门店总数，包含蜜雪冰城、幸运咖等集团品牌。2027 年末须多于 75,000 家。只披露“约 7.5 万家”且没有更精确数字时，证据不足。",
+      "sources": [
+        {
+          "name": "2025年报数据",
+          "url": "https://www.bbtnews.com.cn/2026/0324/588175.shtml"
+        },
+        {
+          "name": "2026中报",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225515728.PDF#page=9"
+        },
+        {
+          "name": "中报分项",
+          "url": "https://m.bjnews.com.cn/detail/1787885689168056.html"
+        }
+      ]
+    },
+    {
+      "id": "CN27-03",
+      "section": "电影",
+      "title": "《流浪地球3》拿下春节档冠军",
+      "baseline": "第二部获 2023 年春节档亚军",
+      "calc": "2023 年春节档，《流浪地球2》收获 21.64 亿元，落后《满江红》4.42 亿元。第三部定档大年初一。续作能不能把第二名变成第一名，要看它能否拿下假期后半段的排片。",
+      "rule": "按国家电影局的 2027 年春节档内地单片票房排名，没有拆片数据时看猫眼专业版同档期综合票房。若分上下部，只计上部。改档缺席或并列第一都算未中。",
+      "sources": [
+        {
+          "name": "国家电影局",
+          "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202302/t20230222_667400.html"
+        },
+        {
+          "name": "影片定档",
+          "url": "https://news.chengdu.cn/2026/1209/6b1911c0dc535a4bb1b00576.shtml"
+        }
+      ]
+    },
+    {
+      "id": "CN27-04",
+      "section": "电影",
+      "title": "春节档总票房重回 75 亿元以上",
+      "baseline": "2026 年春节档 57.52 亿元",
+      "calc": "2023 至 2026 年的春节档票房依次为 67.58 亿、80.16 亿、95.10 亿和 57.52 亿元，中位数 73.87 亿元。回到 75 亿元需要增长 30.4%。片单和假期天数都会改变总量。",
+      "rule": "取国家电影局公布的 2027 年春节档全国总票房，达到 75.00 亿元即中，不把春节后的上映收入算进去。",
+      "sources": [
+        {
+          "name": "2023年",
+          "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202302/t20230222_667400.html"
+        },
+        {
+          "name": "2024年",
+          "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202402/t20240218_832702.html"
+        },
+        {
+          "name": "2025年",
+          "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202502/t20250205_884024.html"
+        },
+        {
+          "name": "2026年",
+          "url": "https://www.chinafilm.gov.cn/xwzx/ywxx/202602/t20260224_954180.html"
+        }
+      ]
+    },
+    {
+      "id": "CN27-05",
+      "section": "汽车",
+      "title": "国内乘用车零售，新能源单月占八成",
+      "baseline": "11 月占比 72.6%",
+      "calc": "2026 年 9 月，新能源乘用车国内零售占比为 67.0%，11 月升至 72.6%。离八成还有 7.4 个百分点。燃油车销量回落也会推高占比。",
+      "rule": "乘联分会正式月报中，2027 年至少一个自然月的国内狭义乘用车新能源零售渗透率达到 80.0%。排除批发、出口、周报和预估。",
+      "sources": [
+        {
+          "name": "9月市场分析",
+          "url": "https://www.cada.cn/Trends/info_91_10580.html"
+        },
+        {
+          "name": "11月市场回顾",
+          "url": "https://www.cpcaauto.com/newslist.php?id=4418&types=csjd"
+        },
+        {
+          "name": "乘联分会月报",
+          "url": "https://www.marklines.com/cn/report/cpca086_202612"
+        }
+      ]
+    },
+    {
+      "id": "CN27-06",
+      "section": "汽车",
+      "title": "比亚迪新能源车单月出口超 20 万辆",
+      "baseline": "11 月出口 172,834 辆",
+      "calc": "比亚迪 2026 年 9 至 11 月分别出口新能源车 180,700 辆、170,194 辆和 172,834 辆。比 11 月再多出口 27,167 辆，增幅 15.7%，就越过 20 万辆。",
+      "rule": "以比亚迪产销快报的出口新能源汽车合计为准。2027 年至少一个自然月超过 200,000 辆。海外工厂当地生产销售的车辆不计入出口。",
+      "sources": [
+        {
+          "name": "9月快报",
+          "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12631418&stockid=002594"
+        },
+        {
+          "name": "10月快报",
+          "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12686476&stockid=002594"
+        },
+        {
+          "name": "11月快报",
+          "url": "https://www.cnfin.com/announ/detail/index.html?announ=lc&code=002594&dannoun=lcdetail&id=849478086636"
+        }
+      ]
+    },
+    {
+      "id": "CN27-07",
+      "section": "赛场",
+      "title": "亦庄机器人半马冠军跑进 45 分钟",
+      "baseline": "2026 年冠军 50 分 26 秒",
+      "calc": "同样的半马距离，从 50 分 26 秒缩短到 45 分钟，需省下 326 秒，平均速度提高约 12.1%。单台机器跑完全程会考验补给和稳定性。",
+      "rule": "只看 2027 北京亦庄人形机器人半程马拉松竞速组官方冠军最终成绩，含罚时，严格短于 45 分钟。取消或没有有效冠军则作废。",
+      "sources": [
+        {
+          "name": "上届成绩",
+          "url": "https://kfqgw.beijing.gov.cn/ywdt/gzdt/202612/t20261216_4996073.html"
+        },
+        {
+          "name": "赛制变化",
+          "url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202612/t20261215_4992407.html"
+        }
+      ]
+    },
+    {
+      "id": "CN27-08",
+      "section": "赛场",
+      "title": "中国女足止步世界杯小组赛",
+      "baseline": "同组有加拿大和意大利",
+      "calc": "抽签时加拿大、意大利、中国分列世界第 8、第 14 和第 19。四队中只有两队出线。若三支已知球队按排名排位，中国队会排第三。决定出线的关键是对两支排名靠前球队的直接交锋。",
+      "rule": "只看国际足联 2027 年巴西女足世界杯最终对阵表。中国队参加小组赛且未晋级十六强才算中。退赛、赛事取消或整体改期到下一年则作废。",
+      "sources": [
+        {
+          "name": "分组与排名",
+          "url": "https://www.news.cn/sports/20261212/bf659d35e13747489d94222659fc8f2e/c.html"
+        },
+        {
+          "name": "国际足联赛制",
+          "url": "https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027/articles/everything-you-need-to-know"
+        }
+      ]
+    },
+    {
+      "id": "CN27-09",
+      "section": "人工智能",
+      "title": "豆包 App 月活突破 5 亿人",
+      "baseline": "9 月月活 4.19 亿人",
+      "calc": "QuestMobile 统计的豆包 App 月活从 2026 年 6 月的 3.82 亿升到 9 月的 4.19 亿，单季增长约 9.7%。若要在一年内走到 5 亿，季均复合增速需约 4.5%。",
+      "rule": "只看 QuestMobile 公布的中国市场豆包独立 App 月活跃用户规模，2027 年任一统计月超过 5 亿人即中。排除网页、插件、内嵌入口和全平台加总。",
+      "sources": [
+        {
+          "name": "6月报告",
+          "url": "https://www.questmobile.com.cn/research/report/2076954943839809537/"
+        },
+        {
+          "name": "9月报告",
+          "url": "https://www.questmobile.com.cn/research/report/2112396781593624578/"
+        }
+      ]
+    },
+    {
+      "id": "CN27-10",
+      "section": "人工智能",
+      "title": "国内生成式 AI 普及率达到六成",
+      "baseline": "9 月普及率为 50.6%",
+      "calc": "中国互联网络信息中心统计的生成式 AI 普及率从 2025 年末到 2026 年 9 月提高了 7.7 个百分点，达到 50.6%。若保持这一速度，再走 9.4 个百分点约需 11 个月。",
+      "rule": "以中国互联网络信息中心（CNNIC）公布、统计时点落在 2027 年的全国生成式人工智能普及率为准。任一期达到 60.0% 即中。分母为全国人口，不能换成网民数。",
+      "sources": [
+        {
+          "name": "第58次报告",
+          "url": "https://www.cnnic.cn/n4/2026/1228/c330-11775.html"
+        },
+        {
+          "name": "同口径增幅",
+          "url": "https://www.cnnic.cn/n4/2026/1228/c330-11779.html"
+        }
+      ]
+    },
+    {
+      "id": "CN27-11",
+      "section": "游戏",
+      "title": "国内小程序游戏年收入超过端游",
+      "baseline": "2026 年相差 136.8 亿元",
+      "calc": "2026 年国内小程序游戏市场收入 720.12 亿元，客户端游戏 856.92 亿元。若各自延续 34.51% 和 9.64% 的增速，下一年分别约为 968.63 亿和 939.53 亿元。若端游增速不变，小程序游戏只要增长超过约 30.47% 就能反超。",
+      "rule": "用游戏工委《2027 年中国游戏产业报告》中的国内小程序游戏市场收入（内购加广告）对比国内客户端游戏实销收入。前者必须严格更高。只比较这两项报告值，不把它们相加计算市场份额。",
+      "sources": [
+        {
+          "name": "产业报告分项",
+          "url": "https://www.51ldb.com/shsldb/wt/content/01a2882aa659c001000066d533acd97d.html"
+        },
+        {
+          "name": "小程序收入构成",
+          "url": "https://m.bjnews.com.cn/detail/1797594832129561.html"
+        }
+      ]
+    },
+    {
+      "id": "CN27-12",
+      "section": "游戏",
+      "title": "Steam 同时在线突破 4500 万人",
+      "baseline": "10 月峰值约 4351 万人",
+      "calc": "2026 年 10 月 11 日 Steam 同时在线人数达 43,505,724。再多 1,494,277 个账号同时在线就能破线。2025 年 10 月的对应高点为 41,666,455。两个 10 月的高点相差约 4.4%。",
+      "rule": "以 SteamDB 的 Steam 平台（App 753）2027 年各月 Peak 最高值为准，须超过 45,000,000。取平台在线账号数，排除 In-Game Peak 和单款游戏数据，按 UTC 划年。",
+      "sources": [
+        {
+          "name": "SteamDB",
+          "url": "https://steamdb.info/app/753/charts/"
+        },
+        {
+          "name": "2025年10月记录",
+          "url": "https://news.17173.com/content/10142025/093304729.shtml"
+        }
+      ]
+    },
+    {
+      "id": "CN27-13",
+      "section": "手机",
+      "title": "新款折叠 iPhone 国行起价仍超 1.5 万",
+      "baseline": "首款国行起价 15,999 元",
+      "calc": "国行首款折叠屏 iPhone 起价 15,999 元。若要降到 15,000 元，入门款须便宜 999 元，降幅约 6.24%。这里看苹果自己的定价，平台促销不影响结果。",
+      "rule": "2027 年须有新型号折叠屏 iPhone 在中国内地正式开售。取当年所有这类新机中最低的苹果中国官网首发全款价，须高于 15,000 元。无新机也算未中。排除旧款、补贴和折抵。",
+      "sources": [
+        {
+          "name": "苹果中国",
+          "url": "https://www.apple.com.cn/shop/buy-iphone/iphone-duo"
+        }
+      ]
+    },
+    {
+      "id": "CN27-14",
+      "section": "手机",
+      "title": "中国折叠屏手机年出货突破千万台",
+      "baseline": "IDC 预计 2027 年为 990 万台",
+      "calc": "IDC 预计 2027 年中国折叠屏手机出货 990 万台。我把判断放在千万台这边，比它的预测再多 10 万台出头。苹果折叠屏进入完整销售年，是销量能否越线的关键。",
+      "rule": "采用 IDC 的 2027 自然年中国折叠屏智能手机出货量，严格超过 1,000 万台。零售、激活、全球和单季度年化数据均不计。",
+      "sources": [
+        {
+          "name": "IDC年度展望",
+          "url": "https://www.idc.com/resource-center/blog/%E6%80%BB%E9%87%8F%E6%89%BF%E5%8E%8B%E3%80%81%E7%BB%93%E6%9E%84%E5%88%86%E5%8C%96%E3%80%81%E4%BB%B7%E5%80%BC%E5%90%91%E4%B8%8A%EF%BC%9A2027%E5%B9%B4%E4%B8%AD%E5%9B%BD%E6%99%BA%E8%83%BD%E6%89%8B/"
+        }
+      ]
+    },
+    {
+      "id": "CN27-15",
+      "section": "出行",
+      "title": "全国铁路客运量全年超 50 亿人次",
+      "baseline": "前 11 个月已达 45 亿人次",
+      "calc": "2026 年前 11 个月全国铁路发送旅客 45 亿人次。用 2025 年 12 月的 3.23 亿暂补最后一个月，全年基数约 48.23 亿。若下一年延续前 11 个月 5.1% 的增速，会达到 50.69 亿人次。",
+      "rule": "按国家铁路局公布的 2027 年全国铁路旅客发送量，全年严格超过 50 亿人次。只用全国铁路统计，排除旅客周转量和城市地铁。",
+      "sources": [
+        {
+          "name": "前11个月",
+          "url": "https://www.news.cn/20261218/24e47ab99dd341c0b008c449cddcc09a/c.html"
+        },
+        {
+          "name": "2025年12月",
+          "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202601/t20260115_350424.shtml"
+        }
+      ]
+    },
+    {
+      "id": "CN27-16",
+      "section": "出行",
+      "title": "中国民航客运量全年不到 8 亿人次",
+      "baseline": "前 11 个月约 7.17 亿人次",
+      "calc": "2026 年前 11 个月民航旅客运输量为 71,660.3 万人次。用上年 12 月的 6,060.2 万暂补，全年基数约 7.77 亿。延续前 11 个月 1.0% 的增速，次年约 7.85 亿。要到 8 亿需要约 2.93% 的增长。",
+      "rule": "按中国民航局公布的 2027 年全行业旅客运输量，全年须低于 8 亿人次。国内、国际航线都算。机场旅客吞吐量另有口径。",
+      "sources": [
+        {
+          "name": "2026年11月统计",
+          "url": "https://www.mot.gov.cn/shuju/tongjishuju/minhang/202612/P020261221548096418240.pdf#page=1"
+        },
+        {
+          "name": "2025年12月统计",
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202601/P020260120617330613003.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "id": "CN27-17",
+      "section": "航天",
+      "title": "中国航天发射全年至少 110 次",
+      "baseline": "截至 12 月 29 日共 99 次",
+      "calc": "2025 年中国航天发射 92 次。国家航天局在 2026 年 12 月 29 日公布当年为 99 次。若要达到 110 次，需要再增加 11 次，比这两年的增量多 4 次。",
+      "rule": "以国家航天局公布的 2027 年中国全年航天发射次数为准，达到 110 次即中。按发射次数计算，一箭多星只计一次，采用局方对任务范围的划分。",
+      "sources": [
+        {
+          "name": "2025年统计",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10818740/content.html"
+        },
+        {
+          "name": "2026年统计",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10830860/content.html"
+        }
+      ]
+    },
+    {
+      "id": "CN27-18",
+      "section": "航天",
+      "title": "嫦娥七号成功着陆月球南极地区",
+      "baseline": "原定 2026 年发射，已改期",
+      "calc": "嫦娥七号错过了 2026 年的预定发射窗口。新的任务计划把它列入 2027 年飞行安排。真正的考验在抵达月球之后，着陆器还要在南极地区完成软着陆。",
+      "rule": "须有中国载人航天工程办公室或国家航天局确认，嫦娥七号着陆器在北京时间 2027 年内成功软着陆于月球南极地区。发射或环月飞行不足以判中。延期到次年算未中。",
+      "sources": [
+        {
+          "name": "窗口调整",
+          "url": "https://www.cmse.gov.cn/xwzx/202608/t20260823_57750.html"
+        },
+        {
+          "name": "2027年安排",
+          "url": "https://www.news.cn/politics/20261224/e1b7ed9aaea440b4b351326a3c541255/c.html"
+        },
+        {
+          "name": "着陆区资料",
+          "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c6840869/part/6797908.pdf#page=3"
+        }
+      ]
+    }
+  ]
+}
