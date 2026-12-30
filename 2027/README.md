@@ -1,5 +1,9 @@
 # 明日之后 · After Tomorrow 2027
 
+**[New Year special · 三场竞速](https://y22t19053.github.io/ark-81-coupled-lattice/2027/race/)**　[简中](https://y22t19053.github.io/ark-81-coupled-lattice/2027/race/?lang=zh) · [Film and rules](race/)
+
+A personalized melanoma vaccine before GTA VI on PC? Make three picks and test the dates. This special is scored separately from CN27 and MR27.
+
 **[Watch 2027 in 60 seconds · 一分钟未来新闻](https://y22t19053.github.io/ark-81-coupled-lattice/2027/bulletin/)**　[MP4](bulletin/2027.mp4) · [Transcript / 字幕](bulletin/transcript.md)
 
 Five forecasts from the CN27 edition, told as a simulated news bulletin. Recorded in December 2026 with original animation, synthetic English narration and bilingual captions. [Read the rules for the robot race](https://y22t19053.github.io/ark-81-coupled-lattice/2027/en/#n07).
