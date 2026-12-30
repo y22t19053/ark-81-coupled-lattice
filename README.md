@@ -1,5 +1,7 @@
 # ark-81-coupled-lattice
 
+> **[After Tomorrow · 明日之后](2027/)**　[Watch the 60-second 2027 forecast](https://y22t19053.github.io/ark-81-coupled-lattice/2027/bulletin/) · [18 calls and sources](https://y22t19053.github.io/ark-81-coupled-lattice/2027/en/) · [中文专刊](https://y22t19053.github.io/ark-81-coupled-lattice/2027/cn/)
+
 **A Zero-Dependency 81-Scenario Cybernetic Audit of Orbital AI Compute Dominance (2027 Q1 – 2036 Q4): Open-Loop Extrapolation vs. Uncollapsed Center-5 Negative-Feedback Coupling**
 
 *Author: Jason Yao (Independent Researcher)*  

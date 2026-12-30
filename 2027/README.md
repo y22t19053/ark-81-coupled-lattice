@@ -1,5 +1,9 @@
 # 明日之后 · After Tomorrow 2027
 
+**[Watch 2027 in 60 seconds · 一分钟未来新闻](https://y22t19053.github.io/ark-81-coupled-lattice/2027/bulletin/)**　[MP4](bulletin/2027.mp4) · [Transcript / 字幕](bulletin/transcript.md)
+
+Five forecasts from the CN27 edition, told as a simulated news bulletin. Recorded in December 2026 with original animation, synthetic English narration and bilingual captions. [Read the rules for the robot race](https://y22t19053.github.io/ark-81-coupled-lattice/2027/en/#n07).
+
 [**18 calls for 2027 · English edition**](https://y22t19053.github.io/ark-81-coupled-lattice/2027/en/) · [One-page forecast sheet](en/calls.png) · [Coffee](en/coffee.png) · [Robot half marathon](en/race.png) · [Two spacecraft](en/orbits.png) · [Spot the difference](en/spot.png)
 
 [**中文专刊 · 2027 年终总结，我先写完了。**](https://y22t19053.github.io/ark-81-coupled-lattice/2027/cn/)　·　[保存一图流](cn/2027.png)　·　[18 条来源与判定](cn/calls.json)　·　[复算](cn/check.py)
