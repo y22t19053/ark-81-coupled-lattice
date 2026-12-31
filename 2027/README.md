@@ -1,8 +1,10 @@
 # 明日之后 · After Tomorrow 2027
 
-**[New Year special · 三场竞速](https://y22t19053.github.io/ark-81-coupled-lattice/2027/race/)**　[简中](https://y22t19053.github.io/ark-81-coupled-lattice/2027/race/?lang=zh) · [Film and rules](race/)
+**[One million authorized. How many in 2027? · 明日之后跨年特刊](https://y22t19053.github.io/ark-81-coupled-lattice/2027/orbit/)**　[简中](https://y22t19053.github.io/ark-81-coupled-lattice/2027/orbit/?lang=zh) · [Watch](orbit/starmind.mp4) · [Reproduce](orbit/)
 
-A personalized melanoma vaccine before GTA VI on PC? Make three picks and test the dates. This special is scored separately from CN27 and MR27.
+I expect SpaceX to deploy **1–99 Starmind AI satellites** in 2027. My model started with the power equivalent of 16,343 by year-end. Change the first year and watch three of the same 81 scenarios flip. ORB-01 is scored separately.
+
+[Earlier special · Three races / 三场竞速](https://y22t19053.github.io/ark-81-coupled-lattice/2027/race/) · [Original rules](race/)
 
 **[Watch 2027 in 60 seconds · 一分钟未来新闻](https://y22t19053.github.io/ark-81-coupled-lattice/2027/bulletin/)**　[MP4](bulletin/2027.mp4) · [Transcript / 字幕](bulletin/transcript.md)
 
